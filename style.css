@@ -1,0 +1,407 @@
+/* =========================================
+   1. DEFINICIÓN DE VARIABLES GLOBALES (:root)
+   ========================================= */
+:root {
+    /* Colores Primitivos: Definimos la paleta base */
+    --color-white: #ffffff;
+    --color-gray-50: #f9f9f9;
+    --color-gray-100: #e0e0e0;
+    --color-gray-500: #666666;
+    --color-gray-800: #333333;
+    --color-dark-bg: #1e1e1e;
+    --color-dark-card: #2d2d2d;
+    --color-blue: #4361ee;
+    --color-purple: #7209b7;
+    --color-pink: #f72585;
+
+    /* VARIABLES SEMÁNTICAS */
+    --bg-body: var(--color-gray-50);
+    --bg-card: var(--color-white);
+    --text-primary: var(--color-gray-800);
+    --text-secondary: var(--color-gray-500);
+    --btn-border: var(--color-blue);
+    --btn-text: var(--color-blue);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --gradient-primary: linear-gradient(135deg, #4361ee, #7209b7);
+}
+
+/* =========================================
+   2. EL TEMA OSCURO (Sobrescritura)
+   ========================================= */
+[data-theme="dark"] {
+    --bg-body: #121212;
+    --bg-card: var(--color-dark-card);
+    --text-primary: var(--color-white);
+    --text-secondary: #aaaaaa;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --btn-border: #90caf9;
+    --btn-text: #90caf9;
+    --gradient-primary: linear-gradient(135deg, #5a6ff0, #8a2be2);
+}
+
+/* =========================================
+   3. ESTILOS GENERALES (Consumiendo variables)
+   ========================================= */
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    padding: 20px;
+}
+
+/* =========================================
+   4. ESTILOS DE LA TARJETA
+   ========================================= */
+.card {
+    background-color: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px var(--shadow-color);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--gradient-primary);
+}
+
+.avatar-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                var(--gradient-primary) border-box;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.online-status {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+    border: 3px solid var(--bg-card);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.2rem;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.role {
+    color: var(--color-blue);
+    font-weight: 600;
+    margin: 5px 0 1.5rem;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+}
+
+.role::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+
+.desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+}
+
+/* =========================================
+   5. BOTONES
+   ========================================= */
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.btn {
+    padding: 10px 24px;
+    border: 2px solid var(--btn-border);
+    background: transparent;
+    color: var(--btn-text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+
+/* Estilo específico para el botón de Portfolio */
+.btn[href*="github.io"] {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+}
+
+.btn[href*="github.io"]:hover {
+    background: linear-gradient(135deg, #5a6ff0, #8a2be2);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+}
+
+/* =========================================
+   6. ENLACES SOCIALES
+   ========================================= */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .social-links {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--color-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-3px) scale(1.1);
+}
+
+/* Estilo especial para el enlace de GitHub */
+.social-link[href*="github.com"] {
+    background: rgba(24, 23, 23, 0.1);
+    color: #333;
+}
+
+[data-theme="dark"] .social-link[href*="github.com"] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0f0f0;
+}
+
+.social-link[href*="github.com"]:hover {
+    background: #333;
+    color: white;
+}
+
+[data-theme="dark"] .social-link[href*="github.com"]:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Estilo especial para el enlace del Portfolio */
+.social-link[href*="github.io"] {
+    background: rgba(67, 97, 238, 0.2);
+    color: var(--color-blue);
+}
+
+.social-link[href*="github.io"]:hover {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+/* =========================================
+   7. INTERRUPTOR DE TEMA MEJORADO
+   ========================================= */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    background: var(--bg-card);
+    padding: 12px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+.theme-switch {
+    display: inline-block;
+    height: 34px;
+    position: relative;
+    width: 70px;
+    margin-right: 15px;
+}
+
+.theme-switch input {
+    display: none;
+}
+
+.slider {
+    background: var(--gradient-primary);
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+    border-radius: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+}
+
+.slider:before {
+    background-color: white;
+    bottom: 4px;
+    content: "";
+    height: 26px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 26px;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.sun-icon, .moon-icon {
+    font-size: 14px;
+    z-index: 1;
+    color: white;
+}
+
+.sun-icon {
+    opacity: 1;
+}
+
+.moon-icon {
+    opacity: 0.7;
+}
+
+input:checked + .slider:before {
+    transform: translateX(36px);
+}
+
+input:checked + .slider .sun-icon {
+    opacity: 0.7;
+}
+
+input:checked + .slider .moon-icon {
+    opacity: 1;
+}
+
+.theme-switch-wrapper span {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+/* =========================================
+   8. RESPONSIVE DESIGN
+   ========================================= */
+@media (max-width: 480px) {
+    .card {
+        padding: 2rem;
+        margin: 0 10px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    .avatar-container {
+        width: 130px;
+        height: 130px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
